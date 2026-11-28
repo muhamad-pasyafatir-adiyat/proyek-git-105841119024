@@ -34,6 +34,27 @@ def minta_angka(pesan):
         return angka
 
 
+def hitung(simbol, fungsi, riwayat):
+    a = minta_angka("Angka pertama: ")
+    b = minta_angka("Angka kedua: ")
+    hasil = fungsi(a, b)
+    if isinstance(hasil, str):
+        print(hasil)
+        return
+    baris = f"{a} {simbol} {b} = {hasil}"
+    print(baris)
+    riwayat.append(baris)
+
+
+def tampilkan_riwayat(riwayat):
+    if not riwayat:
+        print("Belum ada perhitungan.")
+        return
+    print("--- Riwayat Perhitungan ---")
+    for nomor, baris in enumerate(riwayat, start=1):
+        print(f"{nomor}. {baris}")
+
+
 def tampilkan_menu():
     print()
     print("=== KALKULATOR INTERAKTIF ===")
@@ -41,10 +62,12 @@ def tampilkan_menu():
     print("2. Kurang")
     print("3. Kali")
     print("4. Bagi")
+    print("5. Lihat riwayat")
     print("0. Keluar")
 
 
 def main():
+    riwayat = []
     while True:
         tampilkan_menu()
         pilihan = input("Pilih menu: ").strip()
@@ -52,25 +75,15 @@ def main():
             print("Terima kasih, sampai jumpa!")
             break
         elif pilihan == "1":
-            a = minta_angka("Angka pertama: ")
-            b = minta_angka("Angka kedua: ")
-            print(f"{a} + {b} = {tambah(a, b)}")
+            hitung("+", tambah, riwayat)
         elif pilihan == "2":
-            a = minta_angka("Angka pertama: ")
-            b = minta_angka("Angka kedua: ")
-            print(f"{a} - {b} = {kurang(a, b)}")
+            hitung("-", kurang, riwayat)
         elif pilihan == "3":
-            a = minta_angka("Angka pertama: ")
-            b = minta_angka("Angka kedua: ")
-            print(f"{a} x {b} = {kali(a, b)}")
+            hitung("x", kali, riwayat)
         elif pilihan == "4":
-            a = minta_angka("Angka pertama: ")
-            b = minta_angka("Angka kedua: ")
-            hasil = bagi(a, b)
-            if isinstance(hasil, str):
-                print(hasil)
-            else:
-                print(f"{a} : {b} = {hasil}")
+            hitung(":", bagi, riwayat)
+        elif pilihan == "5":
+            tampilkan_riwayat(riwayat)
         else:
             print("Pilihan tidak tersedia, coba lagi.")
 
