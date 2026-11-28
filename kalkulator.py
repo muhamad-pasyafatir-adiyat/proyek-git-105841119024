@@ -51,7 +51,11 @@ def main():
         elif pilihan == "4":
             a = float(input("Angka pertama: "))
             b = float(input("Angka kedua: "))
-            print(f"{a} : {b} = {bagi(a, b)}")
+            hasil = bagi(a, b)
+            if isinstance(hasil, str):
+                print(hasil)
+            else:
+                print(f"{a} : {b} = {hasil}")
         else:
             print("Pilihan tidak tersedia, coba lagi.")
 
