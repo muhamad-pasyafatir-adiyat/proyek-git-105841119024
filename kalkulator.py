@@ -10,7 +10,7 @@ def tampilkan_menu():
 def main():
     while True:
         tampilkan_menu()
-        pilihan = input("Pilih menu: ")
+        pilihan = input("Pilih menu: ").strip()
         if pilihan == "0":
             print("Terima kasih, sampai jumpa!")
             break
