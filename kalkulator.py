@@ -1,4 +1,5 @@
 # kalkulator.py - Kalkulator interaktif
+import math
 
 
 def tambah(a, b):
@@ -23,9 +24,14 @@ def minta_angka(pesan):
     while True:
         teks = input(pesan).strip()
         try:
-            return float(teks)
+            angka = float(teks)
         except ValueError:
             print("Input harus berupa angka, coba lagi.")
+            continue
+        if not math.isfinite(angka):
+            print("Angka tidak boleh nan atau inf, coba lagi.")
+            continue
+        return angka
 
 
 def tampilkan_menu():
