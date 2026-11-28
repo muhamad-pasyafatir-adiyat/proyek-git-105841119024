@@ -20,7 +20,7 @@ Setelah program dijalankan, menu berikut tampil berulang sampai Anda memilih 0:
 | 1 | Penjumlahan dua angka |
 | 2 | Pengurangan dua angka |
 | 3 | Perkalian dua angka |
-| 4 | Pembagian dua angka (pembagian dengan nol ditolak) |
+| 4 | Pembagian dua angka (jika pembagi 0, tampil "Error: pembagian dengan nol") |
 | 5 | Menampilkan riwayat perhitungan selama program berjalan |
 | 0 | Keluar dari program |
 
