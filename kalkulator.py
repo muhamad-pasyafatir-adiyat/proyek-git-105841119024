@@ -1,4 +1,5 @@
 # kalkulator.py - Kalkulator interaktif
+import math
 
 
 def tambah(a, b):
@@ -19,6 +20,20 @@ def bagi(a, b):
     return a / b
 
 
+def minta_angka(pesan):
+    while True:
+        teks = input(pesan).strip()
+        try:
+            angka = float(teks)
+        except ValueError:
+            print("Input harus berupa angka, coba lagi.")
+            continue
+        if not math.isfinite(angka):
+            print("Angka tidak boleh nan atau inf, coba lagi.")
+            continue
+        return angka
+
+
 def tampilkan_menu():
     print()
     print("=== KALKULATOR INTERAKTIF ===")
@@ -37,20 +52,20 @@ def main():
             print("Terima kasih, sampai jumpa!")
             break
         elif pilihan == "1":
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = minta_angka("Angka pertama: ")
+            b = minta_angka("Angka kedua: ")
             print(f"{a} + {b} = {tambah(a, b)}")
         elif pilihan == "2":
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = minta_angka("Angka pertama: ")
+            b = minta_angka("Angka kedua: ")
             print(f"{a} - {b} = {kurang(a, b)}")
         elif pilihan == "3":
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = minta_angka("Angka pertama: ")
+            b = minta_angka("Angka kedua: ")
             print(f"{a} x {b} = {kali(a, b)}")
         elif pilihan == "4":
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = minta_angka("Angka pertama: ")
+            b = minta_angka("Angka kedua: ")
             hasil = bagi(a, b)
             if isinstance(hasil, str):
                 print(hasil)
